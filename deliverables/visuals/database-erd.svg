@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000">
+<defs><style>.t{font-family:Arial, Helvetica, sans-serif;}</style></defs>
+<rect width="1800" height="1000" fill="#F5F8FC"/>
+<rect x="0" y="0" width="1800" height="80" fill="#0B1F3A"/>
+<text x="50" y="52" class="t" font-size="34" font-weight="700" fill="white">NileSky SMS — Database Entity Relationship Diagram (main entities)</text>
+<rect x="40" y="120" rx="8" ry="8" width="220" height="170" fill="white" stroke="#355C7D" stroke-width="2"/>
+ <rect x="40" y="120" rx="8" ry="8" width="220" height="34" fill="#355C7D"/><rect x="40" y="140" width="220" height="14" fill="#355C7D"/>
+ <text x="150" y="143" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">users</text>
+ <text x="50" y="174" class="t" font-size="12" fill="#304A63">id (PK)</text><text x="50" y="194" class="t" font-size="12" fill="#304A63">email (unique)</text><text x="50" y="214" class="t" font-size="12" fill="#304A63">full_name, role</text><text x="50" y="234" class="t" font-size="12" fill="#304A63">department_id (FK)</text><text x="50" y="254" class="t" font-size="12" fill="#304A63">is_active, password_hash</text>
+<rect x="40" y="340" rx="8" ry="8" width="220" height="110" fill="white" stroke="#355C7D" stroke-width="2"/>
+ <rect x="40" y="340" rx="8" ry="8" width="220" height="34" fill="#355C7D"/><rect x="40" y="360" width="220" height="14" fill="#355C7D"/>
+ <text x="150" y="363" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">departments</text>
+ <text x="50" y="394" class="t" font-size="12" fill="#304A63">id (PK)</text><text x="50" y="414" class="t" font-size="12" fill="#304A63">name (unique)</text><text x="50" y="434" class="t" font-size="12" fill="#304A63">description</text>
+<rect x="320" y="120" rx="8" ry="8" width="240" height="190" fill="white" stroke="#1F5C99" stroke-width="2"/>
+ <rect x="320" y="120" rx="8" ry="8" width="240" height="34" fill="#1F5C99"/><rect x="320" y="140" width="240" height="14" fill="#1F5C99"/>
+ <text x="440" y="143" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">safety_reports</text>
+ <text x="330" y="174" class="t" font-size="12" fill="#304A63">id (PK), reference (unique)</text><text x="330" y="194" class="t" font-size="12" fill="#304A63">reporter_id, department_id (FK)</text><text x="330" y="214" class="t" font-size="12" fill="#304A63">title, description, category</text><text x="330" y="234" class="t" font-size="12" fill="#304A63">is_confidential, status</text><text x="330" y="254" class="t" font-size="12" fill="#304A63">reviewer_id, hazard_id (FK)</text>
+<rect x="620" y="120" rx="8" ry="8" width="250" height="210" fill="white" stroke="#2E7D6B" stroke-width="2"/>
+ <rect x="620" y="120" rx="8" ry="8" width="250" height="34" fill="#2E7D6B"/><rect x="620" y="140" width="250" height="14" fill="#2E7D6B"/>
+ <text x="745" y="143" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">hazards</text>
+ <text x="630" y="174" class="t" font-size="12" fill="#304A63">id (PK), reference (unique)</text><text x="630" y="194" class="t" font-size="12" fill="#304A63">title, description, source</text><text x="630" y="214" class="t" font-size="12" fill="#304A63">department_id, owner_id (FK)</text><text x="630" y="234" class="t" font-size="12" fill="#304A63">status, current_risk_score</text><text x="630" y="254" class="t" font-size="12" fill="#304A63">residual_risk_score</text><text x="630" y="274" class="t" font-size="12" fill="#304A63">closed_at, closure_notes</text>
+<rect x="930" y="120" rx="8" ry="8" width="250" height="170" fill="white" stroke="#B56A2B" stroke-width="2"/>
+ <rect x="930" y="120" rx="8" ry="8" width="250" height="34" fill="#B56A2B"/><rect x="930" y="140" width="250" height="14" fill="#B56A2B"/>
+ <text x="1055" y="143" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">risk_assessments</text>
+ <text x="940" y="174" class="t" font-size="12" fill="#304A63">id (PK), hazard_id (FK)</text><text x="940" y="194" class="t" font-size="12" fill="#304A63">assessment_type (initial/residual)</text><text x="940" y="214" class="t" font-size="12" fill="#304A63">likelihood, severity, score</text><text x="940" y="234" class="t" font-size="12" fill="#304A63">risk_level, assessed_by_id</text><text x="940" y="254" class="t" font-size="12" fill="#304A63">review_date, accepted_by_id</text>
+<rect x="1240" y="120" rx="8" ry="8" width="250" height="190" fill="white" stroke="#8A4B6E" stroke-width="2"/>
+ <rect x="1240" y="120" rx="8" ry="8" width="250" height="34" fill="#8A4B6E"/><rect x="1240" y="140" width="250" height="14" fill="#8A4B6E"/>
+ <text x="1365" y="143" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">safety_actions</text>
+ <text x="1250" y="174" class="t" font-size="12" fill="#304A63">id (PK), reference (unique)</text><text x="1250" y="194" class="t" font-size="12" fill="#304A63">hazard_id, owner_id (FK)</text><text x="1250" y="214" class="t" font-size="12" fill="#304A63">action_type, status</text><text x="1250" y="234" class="t" font-size="12" fill="#304A63">description, due_date</text><text x="1250" y="254" class="t" font-size="12" fill="#304A63">verified_by_id, evidence_ref</text><text x="1250" y="274" class="t" font-size="12" fill="#304A63">completed_at, verified_at</text>
+<rect x="620" y="390" rx="8" ry="8" width="250" height="170" fill="white" stroke="#4B6FA8" stroke-width="2"/>
+ <rect x="620" y="390" rx="8" ry="8" width="250" height="34" fill="#4B6FA8"/><rect x="620" y="410" width="250" height="14" fill="#4B6FA8"/>
+ <text x="745" y="413" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">change_requests</text>
+ <text x="630" y="444" class="t" font-size="12" fill="#304A63">id (PK), reference (unique)</text><text x="630" y="464" class="t" font-size="12" fill="#304A63">requested_by_id, dept_id (FK)</text><text x="630" y="484" class="t" font-size="12" fill="#304A63">title, description, change_type</text><text x="630" y="504" class="t" font-size="12" fill="#304A63">status (6-state flow)</text><text x="630" y="524" class="t" font-size="12" fill="#304A63">risk_assessment_id (FK)</text>
+<rect x="320" y="390" rx="8" ry="8" width="240" height="150" fill="white" stroke="#6B5CA5" stroke-width="2"/>
+ <rect x="320" y="390" rx="8" ry="8" width="240" height="34" fill="#6B5CA5"/><rect x="320" y="410" width="240" height="14" fill="#6B5CA5"/>
+ <text x="440" y="413" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">audits / findings</text>
+ <text x="330" y="444" class="t" font-size="12" fill="#304A63">audits: id, reference, status</text><text x="330" y="464" class="t" font-size="12" fill="#304A63">lead_auditor_id, department_id</text><text x="330" y="484" class="t" font-size="12" fill="#304A63">findings: id, audit_id (FK)</text><text x="330" y="504" class="t" font-size="12" fill="#304A63">severity, status, owner_id</text>
+<rect x="930" y="390" rx="8" ry="8" width="250" height="150" fill="white" stroke="#2F7D6B" stroke-width="2"/>
+ <rect x="930" y="390" rx="8" ry="8" width="250" height="34" fill="#2F7D6B"/><rect x="930" y="410" width="250" height="14" fill="#2F7D6B"/>
+ <text x="1055" y="413" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">safety_performance_indicators</text>
+ <text x="940" y="444" class="t" font-size="12" fill="#304A63">id (PK), code (unique)</text><text x="940" y="464" class="t" font-size="12" fill="#304A63">title, unit, target_value</text><text x="940" y="484" class="t" font-size="12" fill="#304A63">direction, frequency</text><text x="940" y="504" class="t" font-size="12" fill="#304A63">is_active</text>
+<rect x="1240" y="390" rx="8" ry="8" width="240" height="130" fill="white" stroke="#2F7D6B" stroke-width="2"/>
+ <rect x="1240" y="390" rx="8" ry="8" width="240" height="34" fill="#2F7D6B"/><rect x="1240" y="410" width="240" height="14" fill="#2F7D6B"/>
+ <text x="1360" y="413" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">spi_measurements</text>
+ <text x="1250" y="444" class="t" font-size="12" fill="#304A63">id (PK), indicator_id (FK)</text><text x="1250" y="464" class="t" font-size="12" fill="#304A63">period_start/end, value</text><text x="1250" y="484" class="t" font-size="12" fill="#304A63">status (on/off target)</text><text x="1250" y="504" class="t" font-size="12" fill="#304A63">recorded_by_id</text>
+<rect x="320" y="610" rx="8" ry="8" width="240" height="150" fill="white" stroke="#7A5C8D" stroke-width="2"/>
+ <rect x="320" y="610" rx="8" ry="8" width="240" height="34" fill="#7A5C8D"/><rect x="320" y="630" width="240" height="14" fill="#7A5C8D"/>
+ <text x="440" y="633" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">safety_bulletins</text>
+ <text x="330" y="664" class="t" font-size="12" fill="#304A63">id (PK), title, content</text><text x="330" y="684" class="t" font-size="12" fill="#304A63">status (draft/published)</text><text x="330" y="704" class="t" font-size="12" fill="#304A63">published_at, created_by_id</text>
+<rect x="620" y="610" rx="8" ry="8" width="240" height="150" fill="white" stroke="#7A5C8D" stroke-width="2"/>
+ <rect x="620" y="610" rx="8" ry="8" width="240" height="34" fill="#7A5C8D"/><rect x="620" y="630" width="240" height="14" fill="#7A5C8D"/>
+ <text x="740" y="633" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">safety_campaigns</text>
+ <text x="630" y="664" class="t" font-size="12" fill="#304A63">id (PK), title, objective</text><text x="630" y="684" class="t" font-size="12" fill="#304A63">status, start/end_date</text><text x="630" y="704" class="t" font-size="12" fill="#304A63">created_by_id</text>
+<rect x="930" y="610" rx="8" ry="8" width="250" height="130" fill="white" stroke="#607D8B" stroke-width="2"/>
+ <rect x="930" y="610" rx="8" ry="8" width="250" height="34" fill="#607D8B"/><rect x="930" y="630" width="250" height="14" fill="#607D8B"/>
+ <text x="1055" y="633" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">training_records</text>
+ <text x="940" y="664" class="t" font-size="12" fill="#304A63">id (PK), user_id (FK)</text><text x="940" y="684" class="t" font-size="12" fill="#304A63">training_type, title</text><text x="940" y="704" class="t" font-size="12" fill="#304A63">completed_at, expires_at</text>
+<rect x="1240" y="610" rx="8" ry="8" width="240" height="150" fill="white" stroke="#607D8B" stroke-width="2"/>
+ <rect x="1240" y="610" rx="8" ry="8" width="240" height="34" fill="#607D8B"/><rect x="1240" y="630" width="240" height="14" fill="#607D8B"/>
+ <text x="1360" y="633" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">audit_log / notifications</text>
+ <text x="1250" y="664" class="t" font-size="12" fill="#304A63">audit_log: entity, action</text><text x="1250" y="684" class="t" font-size="12" fill="#304A63">actor_id, entity_id, payload</text><text x="1250" y="704" class="t" font-size="12" fill="#304A63">notifications: user_id, type</text><text x="1250" y="724" class="t" font-size="12" fill="#304A63">is_read</text>
+<rect x="1540" y="350" rx="8" ry="8" width="220" height="130" fill="white" stroke="#607D8B" stroke-width="2"/>
+ <rect x="1540" y="350" rx="8" ry="8" width="220" height="34" fill="#607D8B"/><rect x="1540" y="370" width="220" height="14" fill="#607D8B"/>
+ <text x="1650" y="373" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">app_settings</text>
+ <text x="1550" y="404" class="t" font-size="12" fill="#304A63">id (PK)</text><text x="1550" y="424" class="t" font-size="12" fill="#304A63">key (unique)</text><text x="1550" y="444" class="t" font-size="12" fill="#304A63">value, description</text>
+<rect x="1540" y="520" rx="8" ry="8" width="220" height="150" fill="white" stroke="#607D8B" stroke-width="2"/>
+ <rect x="1540" y="520" rx="8" ry="8" width="220" height="34" fill="#607D8B"/><rect x="1540" y="540" width="220" height="14" fill="#607D8B"/>
+ <text x="1650" y="543" text-anchor="middle" class="t" font-size="15" font-weight="700" fill="white">role_permissions / auth</text>
+ <text x="1550" y="574" class="t" font-size="12" fill="#304A63">role_permissions: role, permission</text><text x="1550" y="594" class="t" font-size="12" fill="#304A63">revoked_tokens: jti, expires_at</text><text x="1550" y="614" class="t" font-size="12" fill="#304A63">(JWT revocation support)</text>
+
+<line x1="260" y1="210" x2="320" y2="210" stroke="#6889A8" stroke-width="1.6"/><text x="294" y="206" class="t" font-size="11" fill="#6889A8">reporter/dept</text>
+<line x1="260" y1="390" x2="320" y2="390" stroke="#6889A8" stroke-width="1.6"/><text x="294" y="386" class="t" font-size="11" fill="#6889A8">dept</text>
+<line x1="560" y1="210" x2="620" y2="210" stroke="#6889A8" stroke-width="1.6"/><text x="594" y="206" class="t" font-size="11" fill="#6889A8">hazard link</text>
+<line x1="870" y1="210" x2="930" y2="200" stroke="#6889A8" stroke-width="1.6"/><text x="904" y="201" class="t" font-size="11" fill="#6889A8">hazard_id</text>
+<line x1="1180" y1="200" x2="1240" y2="200" stroke="#6889A8" stroke-width="1.6"/><text x="1214" y="196" class="t" font-size="11" fill="#6889A8">hazard_id</text>
+<line x1="560" y1="290" x2="620" y2="420" stroke="#6889A8" stroke-width="1.6"/><text x="594" y="351" class="t" font-size="11" fill="#6889A8">reporter</text>
+<line x1="870" y1="320" x2="930" y2="420" stroke="#6889A8" stroke-width="1.6"/>
+<line x1="1180" y1="450" x2="1240" y2="450" stroke="#6889A8" stroke-width="1.6"/><text x="1214" y="446" class="t" font-size="11" fill="#6889A8">indicator_id</text>
+<line x1="150" y1="290" x2="150" y2="340" stroke="#6889A8" stroke-width="1.6"/><text x="154" y="311" class="t" font-size="11" fill="#6889A8">belongs to</text>
+<line x1="260" y1="170" x2="620" y2="170" stroke="#6889A8" stroke-width="1.6"/><text x="444" y="166" class="t" font-size="11" fill="#6889A8">owner</text>
+<line x1="260" y1="150" x2="1240" y2="150" stroke="#6889A8" stroke-width="1.6"/><text x="754" y="146" class="t" font-size="11" fill="#6889A8">owner/verifier</text>
+<line x1="745" y1="330" x2="745" y2="390" stroke="#6889A8" stroke-width="1.6"/><text x="749" y="356" class="t" font-size="11" fill="#6889A8">requester/dept</text>
+<text x="50" y="930" class="t" font-size="14" fill="#6B7C8F">Simplified for readability. Exact columns/enums are documented in docs/DATA-MODEL.md and backend models/migrations. FK = foreign key, PK = primary key.</text>
+<text x="50" y="955" class="t" font-size="14" fill="#6B7C8F">Main workflow chain: safety_reports → hazards → risk_assessments/safety_actions; hazards also linked to change/assurance context via operational records.</text>
+</svg>

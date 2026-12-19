@@ -1,0 +1,136 @@
+﻿<!doctype html><html><head><meta charset='utf-8'>
+<style>
+@page { size: A4 landscape; margin: 0; }
+body { margin:0; font-family: Arial, Helvetica, sans-serif; color:#243746; }
+.page { width: 297mm; height: 210mm; page-break-after: always; position: relative; overflow:hidden; background:#F7FAFC; }
+.cover { background: linear-gradient(135deg,#0B1F3A 0%,#163A5F 60%,#1F5C99 100%); color:white; }
+.pad { padding: 18mm; }
+h1 { font-size: 40px; margin:0 0 8px 0; letter-spacing:0.5px; }
+h2 { font-size: 24px; margin:0 0 10px 0; color:#0B1F3A; }
+h3 { font-size: 15px; margin:0 0 6px 0; color:#1F5C99; }
+p, li { font-size: 12.5px; line-height: 1.45; }
+.small { font-size: 10.5px; color:#5F6F7F; }
+.band { position:absolute; bottom:0; left:0; right:0; height:10mm; background:#0B1F3A; color:#B9D7F2; font-size:10px; display:flex; align-items:center; justify-content:space-between; padding:0 12mm; }
+.topbar { height: 16mm; background:#0B1F3A; color:white; display:flex; align-items:center; padding:0 12mm; font-size:20px; font-weight:700; }
+.accent { height:2mm; background:#4FA3D1; }
+.grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:10mm; }
+.grid3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:6mm; }
+.card { background:white; border:1px solid #D5E3F0; border-radius:4mm; padding:5mm; }
+.kpi { background:#EAF2F9; border-left:4px solid #1F5C99; padding:4mm; border-radius:2mm; }
+ul { margin: 2mm 0 0 5mm; padding:0; }
+li { margin-bottom: 2mm; }
+.tag { display:inline-block; background:#EAF2F9; color:#1F5C99; padding:1mm 3mm; border-radius:3mm; font-size:10px; font-weight:700; margin-right:2mm; }
+.warn { background:#FFF9EE; border:1px solid #E8D5A8; border-radius:4mm; padding:5mm; }
+.footer-note { position:absolute; bottom:14mm; left:18mm; right:18mm; font-size:10px; color:#5F6F7F; }
+img.shot { width:100%; border:1px solid #C9D8E6; border-radius:2mm; }
+</style></head><body>
+
+<div class='page cover'>
+  <div class='pad' style='padding-top:28mm;'>
+    <div style='font-size:16px; color:#9FC5E8; letter-spacing:1px; font-weight:700;'>ACADEMIC PROJECT OVERVIEW</div>
+    <div style='height:4mm'></div>
+    <h1>NileSky SMS</h1>
+    <div style='font-size:24px; color:#D7EAF8; margin-bottom:10mm;'>Safety Management System — Web Prototype</div>
+    <div style='width:120mm; height:1px; background:#4FA3D1; margin:8mm 0;'></div>
+    <p style='font-size:15px; color:#D7EAF8; max-width:170mm;'>A role-based Safety Management System for a fictional Maintenance, Repair and Overhaul (MRO) organization. Demonstrates reporting, hazard/risk management, mitigation, MOC, safety assurance, promotion, and auditability.</p>
+    <div style='margin-top:16mm; display:grid; grid-template-columns: 1fr 1fr; gap:8mm; max-width:180mm;'>
+      <div><div class='small' style='color:#9FC5E8;'>FICTIONAL ORGANIZATION</div><div style='font-size:15px;'>NileSky Technical Services (MRO), Cairo, Egypt</div></div>
+      <div><div class='small' style='color:#9FC5E8;'>PROJECT STATUS</div><div style='font-size:15px;'>Accepted academic prototype (demo baseline)</div></div>
+    </div>
+    <div style='margin-top:18mm; font-size:11px; color:#A9C7DF;'>Fictional/demo data only. Not ICAO/ECAA certified. Not production-ready. December 2026.</div>
+  </div>
+  <div class='band'><span>NileSky SMS — Project Overview Brochure</span><span>Page 1 / 4</span></div>
+</div>
+
+<div class='page'>
+  <div class='topbar'>Problem, Solution, and Context</div><div class='accent'></div>
+  <div class='pad' style='padding-top:10mm;'>
+    <div class='grid2'>
+      <div>
+        <h2>The problem</h2>
+        <div class='card'><ul>
+          <li>Maintenance safety information is often fragmented across paper, email, and spreadsheets.</li>
+          <li>Hazard follow-up can lose ownership, due dates, evidence, and closure decisions.</li>
+          <li>Managers lack a single view of open hazards, overdue actions, and risk status.</li>
+          <li>Safety decisions need an auditable chain from report to closure.</li>
+        </ul></div>
+        <div style='height:6mm'></div>
+        <h2>Proposed solution</h2>
+        <div class='card'><p style='margin:0;'>NileSky SMS is a web-based prototype that makes the safety lifecycle explicit and traceable. It supports structured reporting, hazard register management, 5×5 risk assessment, corrective actions with independent verification, MOC, assurance monitoring, promotion, and role-based access control.</p></div>
+      </div>
+      <div>
+        <h2>Fictional MRO context</h2>
+        <div class='card'>
+          <p style='margin-top:0;'><span class='tag'>Fictional</span> <b>NileSky Technical Services</b> — Maintenance, Repair and Overhaul (MRO), Cairo, Egypt.</p>
+          <h3>Departments</h3>
+          <p style='margin-top:0;'>Base Maintenance, Line Maintenance, Component/Workshop, Engineering & Planning, Quality & Safety, Store/Logistics, Training.</p>
+          <h3>Demonstration roles</h3>
+          <p style='margin-top:0;'>Accountable Manager, Safety Manager, Safety Officer, Maintenance Manager, Department Supervisors, Technicians, Compliance Manager, Training Manager, Auditor.</p>
+        </div>
+        <div style='height:6mm'></div>
+        <div class='warn'><b>Boundary:</b> The organization, users, and records are fictional demo data. The project demonstrates system behavior, not a real incident or operational deployment.</div>
+      </div>
+    </div>
+  </div>
+  <div class='band'><span>NileSky SMS — Project Overview Brochure</span><span>Page 2 / 4</span></div>
+</div>
+
+<div class='page'>
+  <div class='topbar'>SMS Components and Main Features</div><div class='accent'></div>
+  <div class='pad' style='padding-top:10mm;'>
+    <h2>The four SMS components (conceptual alignment)</h2>
+    <div class='grid2'>
+      <div class='card'><h3>1. Safety Policy & Objectives</h3><ul><li>SMS manual, policy, objectives, and scope documented.</li><li>Roles reflect accountability (including Accountable Manager).</li><li>RBAC enforces who can perform sensitive decisions.</li></ul></div>
+      <div class='card'><h3>2. Safety Risk Management</h3><ul><li>Safety reporting with confidential option.</li><li>Hazard register with linked reports and lifecycle states.</li><li>5×5 initial/residual risk assessments.</li><li>Mitigation actions with evidence and independent verification.</li><li>MOC workflow (documented six-state flow).</li></ul></div>
+      <div class='card'><h3>3. Safety Assurance</h3><ul><li>SPIs with measurements and automatic target status.</li><li>Audits and findings tracking.</li><li>Audit trail of workflow events.</li><li>Dashboard KPIs for operational visibility.</li></ul></div>
+      <div class='card'><h3>4. Safety Promotion</h3><ul><li>Safety bulletins (draft/published).</li><li>Safety campaigns and training records.</li><li>Role-aware visibility of published content.</li></ul></div>
+    </div>
+    <div style='height:6mm'></div>
+    <div class='kpi'><b>Primary safety lifecycle:</b> Report submitted → review/classify → hazard identified → initial 5×5 risk → mitigation action → independent verification → residual risk → risk acceptance → hazard closure (with enforced guards).</div>
+  </div>
+  <div class='band'><span>NileSky SMS — Project Overview Brochure</span><span>Page 3 / 4</span></div>
+</div>
+
+<div class='page'>
+  <div class='topbar'>Technology, Verification, and Limitations</div><div class='accent'></div>
+  <div class='pad' style='padding-top:10mm;'>
+    <div class='grid2'>
+      <div>
+        <h2>Technology stack</h2>
+        <div class='card'><ul>
+          <li><b>Frontend:</b> React + TypeScript + Vite, served by Nginx.</li>
+          <li><b>Backend:</b> FastAPI (Python), Pydantic, SQLAlchemy, Alembic.</li>
+          <li><b>Database:</b> PostgreSQL 16 (persistent Docker volume).</li>
+          <li><b>Auth/Security:</b> JWT bearer auth, Argon2 password hashing, server-side RBAC.</li>
+          <li><b>Deployment:</b> Docker Compose (db, backend, frontend).</li>
+        </ul></div>
+        <div style='height:6mm'></div>
+        <h2>Testing and verification</h2>
+        <div class='card'><ul>
+          <li>Backend automated tests: <b>45 passed</b> (pytest).</li>
+          <li>Frontend TypeScript check: <b>pass</b>.</li>
+          <li>Docker frontend build: <b>pass</b>.</li>
+          <li>Playwright end-to-end tests: <b>5 passed</b>.</li>
+          <li>Final acceptance audit (2026-12-10): primary lifecycle PASS; RBAC/confidentiality/5×5/SPI/audit PASS; MOC PARTIAL (six-state flow).</li>
+        </ul></div>
+      </div>
+      <div>
+        <h2>Academic limitations / disclaimer</h2>
+        <div class='warn'><ul>
+          <li>MOC is a documented six-state workflow (not the full nine-stage model).</li>
+          <li>Evidence is text/reference only; no file upload.</li>
+          <li>No notifications, exports, pagination UI, or bulk operations.</li>
+          <li>No MFA, rate limiting, token revocation, or HTTPS hardening.</li>
+          <li>English-only; no mobile app; limited browser/responsive testing.</li>
+          <li><b>Not ICAO/ECAA certified, not approved for operational use, not production-ready.</b></li>
+        </ul></div>
+        <div style='height:6mm'></div>
+        <div class='card'><h3>Selected demo records (fictional)</h3><p style='margin:0;'>RPT-2026-0006 → HAZ-2026-0004 (closed) → ACT-2026-0005 (verified) → initial risk 2×4=8 (Medium) → residual 1×4=4 (Low) → accepted and closed. Demo uses read-only navigation on the existing seeded baseline.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class='footer-note'>Conceptual alignment with ICAO Annex 19 / Doc 9859 SMS principles is for academic demonstration only. No regulatory certification or approval is claimed.</div>
+  <div class='band'><span>NileSky SMS — Project Overview Brochure</span><span>Page 4 / 4</span></div>
+</div>
+
+</body></html>

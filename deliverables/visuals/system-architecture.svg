@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><style>
+  .t{font-family:Arial, Helvetica, sans-serif;}
+  .title{font-size:36px;font-weight:700;fill:#0B1F3A;}
+  .sub{font-size:18px;fill:#6B7C8F;}
+  .box{fill:#FFFFFF;stroke:#1F5C99;stroke-width:2;}
+  .box2{fill:#EAF2F9;stroke:#1F5C99;stroke-width:2;}
+  .db{fill:#F7FBFF;stroke:#1F5C99;stroke-width:2;}
+  .lbl{font-size:20px;font-weight:700;fill:#0B1F3A;}
+  .sm{font-size:15px;fill:#304A63;}
+  .xs{font-size:13px;fill:#4B6278;}
+  .arrow{stroke:#1F5C99;stroke-width:2.5;fill:none;marker-end:url(#a);}
+  .note{font-size:14px;fill:#6B7C8F;}
+</style>
+<marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#1F5C99"/></marker>
+</defs>
+<rect width="1600" height="900" fill="#F5F8FC"/>
+<rect x="0" y="0" width="1600" height="90" fill="#0B1F3A"/>
+<text x="60" y="58" class="t title" fill="#FFFFFF">NileSky SMS — System Architecture</text>
+<text x="1100" y="58" class="t" font-size="18" fill="#B9D7F2">Docker Compose deployment (local/demo)</text>
+
+<!-- User/browser -->
+<rect x="60" y="170" rx="14" ry="14" width="260" height="150" class="box"/>
+<text x="190" y="225" text-anchor="middle" class="t lbl">User Browser</text>
+<text x="190" y="252" text-anchor="middle" class="t sm">React SPA (Vite build)</text>
+<text x="190" y="276" text-anchor="middle" class="t xs">Role-based UI, JWT session</text>
+<text x="190" y="298" text-anchor="middle" class="t xs">http://localhost:8081</text>
+
+<!-- Frontend container -->
+<rect x="430" y="140" rx="14" ry="14" width="330" height="220" class="box2"/>
+<text x="595" y="185" text-anchor="middle" class="t lbl">Frontend Container</text>
+<text x="595" y="212" text-anchor="middle" class="t sm">Nginx (Alpine)</text>
+<text x="595" y="240" text-anchor="middle" class="t xs">Serves static SPA assets</text>
+<text x="595" y="262" text-anchor="middle" class="t xs">Reverse proxy: /api/* → backend:8000</text>
+<text x="595" y="284" text-anchor="middle" class="t xs">Port mapping: 8081 → 80</text>
+<line x1="460" y1="305" x2="730" y2="305" stroke="#B7CEE3" stroke-width="1"/>
+<text x="595" y="335" text-anchor="middle" class="t xs">Config: frontend/nginx.conf</text>
+
+<!-- Backend container -->
+<rect x="870" y="140" rx="14" ry="14" width="340" height="260" class="box2"/>
+<text x="1040" y="185" text-anchor="middle" class="t lbl">Backend Container</text>
+<text x="1040" y="212" text-anchor="middle" class="t sm">FastAPI + Uvicorn (Python 3.12)</text>
+<text x="1040" y="240" text-anchor="middle" class="t xs">REST API /api/*, JWT auth, RBAC</text>
+<text x="1040" y="262" text-anchor="middle" class="t xs">Pydantic validation, SQLAlchemy ORM</text>
+<text x="1040" y="284" text-anchor="middle" class="t xs">Workflow/state-machine guards</text>
+<text x="1040" y="306" text-anchor="middle" class="t xs">Audit logging for workflow events</text>
+<text x="1040" y="328" text-anchor="middle" class="t xs">Port mapping: 8000 → 8000</text>
+<line x1="900" y1="345" x2="1180" y2="345" stroke="#B7CEE3" stroke-width="1"/>
+<text x="1040" y="372" text-anchor="middle" class="t xs">Startup: alembic upgrade head → seed → uvicorn</text>
+
+<!-- DB -->
+<rect x="1280" y="170" rx="14" ry="14" width="260" height="190" class="db"/>
+<ellipse cx="1410" cy="190" rx="100" ry="22" fill="#DCECF8" stroke="#1F5C99" stroke-width="2"/>
+<text x="1410" y="255" text-anchor="middle" class="t lbl">PostgreSQL 16</text>
+<text x="1410" y="282" text-anchor="middle" class="t sm">nilesky database</text>
+<text x="1410" y="306" text-anchor="middle" class="t xs">Persistent volume: nilesky_pgdata</text>
+<text x="1410" y="328" text-anchor="middle" class="t xs">Port mapping: 5432 → 5432</text>
+
+<!-- arrows -->
+<path d="M320,245 L430,245" class="arrow"/>
+<text x="375" y="228" text-anchor="middle" class="t xs">HTTP (browser)</text>
+<path d="M760,245 L870,245" class="arrow"/>
+<text x="815" y="228" text-anchor="middle" class="t xs">/api/* proxy</text>
+<path d="M1210,255 L1280,255" class="arrow"/>
+<text x="1245" y="238" text-anchor="middle" class="t xs">SQL</text>
+
+<!-- Docker compose boundary -->
+<rect x="400" y="110" rx="18" ry="18" width="1170" height="430" fill="none" stroke="#0B1F3A" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="430" y="138" class="t" font-size="16" font-weight="700" fill="#0B1F3A">Docker Compose network (nilesky_default)</text>
+
+<!-- side notes -->
+<rect x="60" y="430" rx="12" ry="12" width="300" height="170" class="box"/>
+<text x="90" y="468" class="t lbl" font-size="18">Security controls</text>
+<text x="90" y="498" class="t sm">• JWT bearer authentication</text>
+<text x="90" y="522" class="t sm">• Server-side RBAC permissions</text>
+<text x="90" y="546" class="t sm">• Department scoping</text>
+<text x="90" y="570" class="t sm">• Confidential report masking</text>
+
+<rect x="430" y="470" rx="12" ry="12" width="430" height="170" class="box"/>
+<text x="460" y="508" class="t lbl" font-size="18">Key API areas</text>
+<text x="460" y="538" class="t sm">/api/auth  /api/reports  /api/hazards  /api/risk-assessments</text>
+<text x="460" y="562" class="t sm">/api/actions  /api/changes  /api/spis  /api/audits</text>
+<text x="460" y="586" class="t sm">/api/findings  /api/bulletins  /api/campaigns</text>
+<text x="460" y="610" class="t sm">/api/admin/settings  /api/audit-log  /api/health</text>
+
+<rect x="900" y="470" rx="12" ry="12" width="310" height="170" class="box"/>
+<text x="930" y="508" class="t lbl" font-size="18">Data modes</text>
+<text x="930" y="538" class="t sm">• Demo: realistic seeded records</text>
+<text x="930" y="562" class="t sm">• Clean: no operational records</text>
+<text x="930" y="586" class="t sm">• Seed is non-destructive</text>
+<text x="930" y="610" class="t sm">• Existing data not overwritten</text>
+
+<rect x="1250" y="470" rx="12" ry="12" width="290" height="170" class="box"/>
+<text x="1280" y="508" class="t lbl" font-size="18">Verification</text>
+<text x="1280" y="538" class="t sm">• Backend tests: 45 passed</text>
+<text x="1280" y="562" class="t sm">• Playwright E2E: 5 passed</text>
+<text x="1280" y="586" class="t sm">• TypeScript check: pass</text>
+<text x="1280" y="610" class="t sm">• Docker frontend build: pass</text>
+
+<text x="60" y="860" class="t note">Source of truth: docker-compose.yml, frontend/nginx.conf, backend FastAPI app, README.md. Local academic prototype; not production-hardened.</text>
+</svg>
